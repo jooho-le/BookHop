@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BookHop | 문학 자료실</title>
+<style>
+/* Hallmark · shape: app screen · genre: editorial · theme: Literal reference · v2.0.0 */
+/* Critique: core controls hold priority over the book, map, and reading-room treatments. */
+:root{--paper:#f3f4ef;--surface:#ffffff;--ink:#1e2a21;--muted:#4b5950;--line:#adb6aa;--accent:#205d40;--on:#ffffff;--cover:#e7eee5;--land:#ccd8cf;--water:#d9e5df;--focus:#864026;--body:system-ui,sans-serif;--display:'AppleMyungjo', 'Batang', Georgia, serif;--radius:4px;--hero:#ffffff;--tint:#f3f4ef;--cover-ink:#1e2a21;--cover-edge:#adb6aa;--veil:rgb(0 0 0 / 55%);}
+
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}a{color:inherit;text-underline-offset:4px}button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--display);line-height:1.18;min-width:0;overflow-wrap:break-word}h1{font-weight:720;font-size:clamp(2.6rem,6vw,5rem);letter-spacing:-.065em}h2{font-size:1.5rem;letter-spacing:-.04em}p+p{margin-top:.65rem}small,.subtle,figcaption{color:var(--muted);font-size:.875rem}small{display:block}ul,ol{padding:0;list-style:none;margin:0}.wide{width:min(100% - 2.5rem,1200px);margin-inline:auto}
+.sitebar{border-bottom:1px solid var(--line);background:var(--surface)}.sitebar .wide{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{font-weight:850;font-size:1.45rem;text-decoration:none;letter-spacing:-.08em}.nav{display:flex;gap:1.5rem;align-items:center}.nav a{min-height:44px;display:grid;align-items:center;text-decoration:none;border-bottom:3px solid transparent}.nav a[aria-current]{border-color:var(--accent);font-weight:750}.skip{position:absolute;transform:translateY(-150%);z-index:5;background:var(--surface);padding:.6rem}.skip:focus{transform:none}
+main{padding-block:2.4rem 4rem}.screen{min-height:470px}.screen + .screen{margin-top:2.5rem}.js .screen{margin-top:0}.screen[hidden], [hidden]{display:none!important}.page-head{margin:1.8rem 0 2rem}.page-head p{margin-top:.65rem;color:var(--muted)}.back{display:inline-block;padding:.3rem 0;color:var(--accent)}
+button,.button,input{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);min-height:44px;padding:.5rem .95rem}button,.button{display:inline-flex;justify-content:center;align-items:center;text-decoration:none;font-weight:680}button:hover,.button:hover{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.primary{background:var(--accent);color:var(--on);border-color:var(--accent)}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}.search{display:flex;gap:.6rem;max-width:36rem;margin-top:1.6rem}.search input{flex:1;min-width:0}.hero{display:grid;gap:clamp(1.5rem,5vw,5rem);align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:clamp(1.4rem,4vw,4rem);background:var(--hero)}.hero p{max-width:33ch;margin-top:1rem}.rail{margin-top:2rem}.rail h2{margin-bottom:.7rem}.book-preview{text-decoration:none;display:flex;align-items:center;gap:1rem;min-height:76px;border-block:1px solid var(--line);padding:0 .6rem}.book-preview:hover{background:var(--tint)}.book-preview span:last-child{margin-left:auto}.cover{min-height:270px;background:var(--cover);color:var(--cover-ink);padding:1.45rem;display:flex;flex-direction:column;justify-content:space-between;max-width:290px;width:100%;border-left:12px solid var(--cover-edge);aspect-ratio: .74}.cover strong{font-family:var(--display);font-size:clamp(2rem,4vw,3.4rem);line-height:1.06;letter-spacing:-.075em}.cover p{font-size:.9rem}.art{display:grid;place-items:center}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}.split article p{margin:.85rem 0}.panel{background:var(--surface);border:1px solid var(--line);padding:clamp(1rem,3vw,1.7rem)}.panel h2{margin-bottom:.6rem}
+.rows>li{border-bottom:1px solid var(--line)}.rows a{display:flex;align-items:center;gap:.9rem;padding:.75rem .3rem;min-height:65px;text-decoration:none}.rows a:hover{background:var(--tint)}.rows a span:last-child{margin-left:auto}.number{display:grid;place-items:center;flex:none;width:2.15rem;height:2.15rem;background:var(--tint);border:1px solid var(--line);border-radius:50%;font-variant-numeric:tabular-nums;font-weight:750}.atlas{min-width:0}.map-art{position:relative;aspect-ratio:1.65;overflow:clip;background:var(--land);border:1px solid var(--line)}canvas{display:block;width:100%;height:100%}.pin{position:absolute;display:grid;place-items:center;width:44px;height:44px;background:var(--accent);color:var(--on);border:2px solid var(--on);border-radius:50%;text-decoration:none;transform:translate(-50%,-50%);font-weight:800}.map-region{position:absolute;bottom:.65rem;left:.65rem;background:var(--surface);padding:.15rem .5rem}.atlas figcaption{margin-top:.5rem}.switch{display:none}.course-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.7rem;padding:.65rem 0;border-bottom:1px solid var(--line)}.course-row .actions{margin:0}.course-row button{padding:.35rem .62rem}.field{display:grid;gap:.3rem}.field input{width:100%}.label{font-weight:720}.status{margin-top:.7rem;min-height:1.6em;color:var(--accent)}.meta{margin-bottom:1rem;color:var(--muted)}.note{padding:.7rem .9rem;border-left:3px solid var(--accent);background:var(--tint);margin-top:1rem}.design{border-top:1px solid var(--line);padding:1rem 0;margin-top:2rem}.design summary{cursor:pointer;font-weight:750;min-height:44px}.design dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.55rem 1rem}.design dd{margin:0}.design dt{font-weight:730}dialog{width:min(94%,450px);padding:1.45rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}dialog::backdrop{background:var(--veil)}dialog p{margin-top:.65rem}
+@media(max-width:720px){.wide{width:min(100% - 2rem,1200px)}.sitebar .wide{min-height:56px}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;z-index:4;padding-bottom:env(safe-area-inset-bottom)}.nav a{justify-items:center;padding:.55rem .1rem;font-size:.83rem}.screen{min-height:0}main{padding-block:1.2rem 5.5rem}.split,.hero{grid-template-columns:minmax(0,1fr)}.hero{padding:1.2rem}.cover{min-height:0;max-width:178px;aspect-ratio: .85}.hero .cover strong{font-size:1.9rem}.page-head{margin:1rem 0 1.5rem}.js .switch{display:flex;gap:.5rem;margin-bottom:.8rem}.js .map-layout[data-view="map"] .map-list,.js .map-layout[data-view="list"] .atlas{display:none}.course-row{grid-template-columns:auto minmax(0,1fr)}.course-row .actions{grid-column:2}.sitebar .descriptor{font-size:.75rem}}
+
+.hero{grid-template-columns:minmax(0,1fr);padding:clamp(1.2rem,4vw,3rem);max-width:none}.hero h1{font-size:clamp(2.3rem,5vw,4.25rem)}.hero .search{max-width:100%}.home-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:2.2rem;align-items:start}.home-grid .rail{margin-top:0;border-top:3px solid var(--accent);padding-top:1rem}.home-grid .book-preview{border-bottom:1px solid var(--line)}.home-grid .rail h2{font-size:1.15rem}.split article{border-left:2px solid var(--line);padding-left:1.1rem}.map-layout .map-list{order:-1}.page-head{border-bottom:1px solid var(--line);padding-bottom:1.1rem}@media(max-width:720px){.home-grid{grid-template-columns:1fr;gap:1.3rem}.home-grid .rail{padding-top:.6rem}}
+.p0{left:18%;top:68%}.p1{left:36%;top:36%}.p2{left:76%;top:52%}
+/* The three directions share controls, not a screen composition. */
+:root{--display:system-ui,sans-serif;--book-display:Georgia,'AppleMyungjo',serif;--white:#fff;--green:#073a32;--green-light:#d6eee5;--offwhite:#f7f4ed;--light-blue:#dfeaf1;--rust:#8d3524;--shadow:rgb(15 29 23 / .17);--ink-opaque:rgb(10 20 18 / .78);--book-red:#8f262d;--book-gold:#dcae61;--book-blue:#26517a;--book-peach:#f4bb9c;--book-cream:#f6e6c8;--book-teal:#185e59;--book-black:#1a2223;--book-yellow:#e9d56f;--book-indigo:#272f55}
+body.theme-a{--display:var(--book-display);--radius:99px}
+body.theme-b{--accent:var(--rust);--radius:99px}
+body.theme-c{--accent:var(--green);--paper:var(--white);--radius:8px}
+.sitebar .wide{width:min(100% - 3.5rem,1320px)}.brand{letter-spacing:-.06em}.descriptor{color:var(--muted)}
+.home-landing{margin-inline:auto;overflow:clip}.home-landing h1{font-size:clamp(2.65rem,6vw,6rem);line-height:1.03;letter-spacing:-.078em}.home-landing .search{max-width:29rem}.home-landing .search input{color:var(--ink)}.home-landing p{font-size:1.06rem;margin-top:.85rem}.home-copy{min-width:0}.artwork{display:block;width:100%;height:100%;object-fit:cover}
+.featured{display:flex;align-items:start;justify-content:space-between;gap:1.5rem;margin:1.7rem 0 0;padding:1.1rem 0;border-top:1px solid var(--line)}.featured p{margin-top:.25rem;color:var(--muted)}.featured a{white-space:nowrap}
+.shelf{display:grid;gap:clamp(.36rem,1.5vw,1.4rem);grid-template-columns:repeat(10,minmax(0,1fr));align-items:start;margin-inline:auto;max-width:1160px}.jacket{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:clip;aspect-ratio: .66;min-width:0;color:var(--book-cream);background:var(--jacket,var(--book-red));padding:clamp(.25rem,1vw,.85rem);box-shadow:3px 5px 10px var(--shadow);text-align:left;isolation:isolate;border-left:3px solid var(--shadow)}.jacket strong{font-family:var(--book-display);font-size:clamp(.72rem,1.65vw,1.7rem);font-weight:780;letter-spacing:-.075em;line-height:1.18}.jacket small{font-size:clamp(.52rem,.75vw,.75rem);line-height:1.1;color:inherit}.jacket::before{content:"";position:absolute;inset:33% 10% 10%;border:1px solid currentColor;border-radius:48% 48% 0 0;opacity:.53;z-index:-1;transform:rotate(-18deg)}.jacket:nth-child(3n+2)::before{inset:27% 18% 20%;transform:rotate(36deg);border-radius:13%;background:var(--shadow)}.jacket:nth-child(4n)::before{inset:42% -7% -15%;border-radius:50%;border:12px double currentColor}.jacket:nth-child(5n)::before{inset:28% 14%;border-radius:0;transform:rotate(-12deg);border:3px double currentColor}.jacket:nth-child(2){--jacket:var(--book-teal)}.jacket:nth-child(3){--jacket:var(--book-yellow);color:var(--book-black)}.jacket:nth-child(4){--jacket:var(--book-indigo)}.jacket:nth-child(5){--jacket:var(--book-peach);color:var(--book-black)}.jacket:nth-child(6){--jacket:var(--book-blue)}.jacket:nth-child(7){--jacket:var(--book-gold);color:var(--book-black)}.jacket:nth-child(8){--jacket:var(--book-black)}.jacket:nth-child(9){--jacket:var(--book-cream);color:var(--book-black)}.jacket:nth-child(10){--jacket:var(--book-teal)}.jacket:nth-child(11){--jacket:var(--book-gold);color:var(--book-black)}.jacket:nth-child(12){--jacket:var(--book-red)}.jacket:nth-child(13){--jacket:var(--book-indigo)}.jacket:nth-child(14){--jacket:var(--book-peach);color:var(--book-black)}.jacket:nth-child(15){--jacket:var(--book-blue)}.jacket:nth-child(16){--jacket:var(--book-cream);color:var(--book-black)}.jacket:nth-child(17){--jacket:var(--book-teal)}.jacket:nth-child(18){--jacket:var(--book-yellow);color:var(--book-black)}.jacket:nth-child(19){--jacket:var(--book-black)}.jacket:nth-child(20){--jacket:var(--book-red)}
+.theme-a .home-landing{background:var(--green);color:var(--offwhite);border-radius:23px}.theme-a .home-top{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);min-height:420px;align-items:stretch}.theme-a .home-copy{padding:clamp(1.6rem,4.3vw,4.1rem);align-self:center}.theme-a .home-copy p{max-width:27ch;color:var(--green-light)}.theme-a .home-copy .primary{background:var(--offwhite);color:var(--green);border-color:var(--offwhite)}.theme-a .home-copy input{background:var(--white)}.theme-a .home-media{min-width:0;min-height:270px}.theme-a .home-landing .shelf{gap:.52rem;padding:.75rem 1rem 1rem;max-width:none}.theme-a .page-head{background:var(--green);color:var(--offwhite);padding:clamp(1.2rem,4vw,3rem);border-radius:1rem}.theme-a .page-head p{color:var(--green-light)}.theme-a #work .split{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}.theme-a #work .split>div{background:var(--surface);padding:1.25rem}.theme-a #records .split{gap:2rem}.theme-a #records .panel{background:var(--green);color:var(--offwhite);border-radius:1rem}.theme-a #records .panel button{color:var(--green)}
+.theme-c .home-top{padding:2.1rem 1rem 1.7rem;text-align:center}.theme-c .home-landing h1{font-size:clamp(2.1rem,4.8vw,4.55rem);letter-spacing:-.065em}.theme-c .home-copy p{max-width:32ch;margin-inline:auto;color:var(--muted)}.theme-c .home-copy .search{margin-inline:auto}.theme-c .shelf{width:min(96%,1060px);padding:1.8rem .6rem 2.75rem;align-items:center}.theme-c .jacket:nth-child(odd){transform:translateY(16%) rotate(-5deg)}.theme-c .jacket:nth-child(3n){transform:translateY(-8%) rotate(4deg)}.theme-c .jacket:nth-child(4n){transform:translateY(14%) rotate(7deg)}.theme-c .featured{max-width:780px;margin-inline:auto}.theme-c .page-head h1{font-family:var(--display);font-size:clamp(2.1rem,4vw,3.5rem)}.theme-c #work .split{grid-template-columns:minmax(0,1fr)}.theme-c #work .split article{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.theme-c #work .split article p{grid-column:1}.theme-c #work .split article a{grid-column:2;grid-row:1/3}.theme-c #edit .split{grid-template-columns:minmax(0,1.6fr) minmax(0,.6fr)}.theme-c #records .split{grid-template-columns:minmax(0,1fr)}.theme-c #records .panel{border:0;border-top:1px solid var(--line);padding-inline:0}
+.theme-b .home-top{position:relative;min-height:520px;background:var(--light-blue);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.theme-b .home-media{position:absolute;inset:0 0 0 38%;overflow:clip}.theme-b .home-copy{z-index:1;align-self:center;padding:clamp(1.6rem,4vw,4rem);background:var(--surface);margin:2rem 0 2rem 2rem;max-width:570px}.theme-b .home-landing h1{font-size:clamp(2.35rem,5.05vw,5.1rem);font-weight:860}.theme-b .home-landing .shelf{display:none}.theme-b .photo-caption{position:absolute;bottom:.65rem;right:.65rem;background:var(--surface);padding:.24rem .55rem;font-size:.8rem}.theme-b .home-media img{object-position:53% 57%}.theme-b #work .split>div{order:-1}.theme-b #work .split{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.theme-b #work .split article{background:var(--light-blue);padding:1.4rem}.theme-b #edit .split>aside{order:-1;background:var(--light-blue)}.theme-b #edit .split{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}.theme-b #records .panel{border:0;background:var(--light-blue)}
+.atlas .map-art{border-radius:10px}.map-art .pin{border-radius:8px}.map-art .pin::after{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);content:attr(data-name);background:var(--surface);color:var(--ink);padding:.13rem .36rem;white-space:nowrap;font-size:clamp(.58rem,1.05vw,.78rem);font-weight:680;border:1px solid var(--line);border-radius:3px}.map-art .p0::after{left:0;transform:none}.map-art .p2::after{left:auto;right:0;transform:none}.map-region{font-weight:750}.theme-c .map-layout .atlas{order:2}.theme-c .map-layout .map-list{order:1}.theme-b .map-layout .atlas{order:-1}
+.place-photo{margin-top:1.35rem;max-width:520px}.place-photo img{display:block;width:100%;aspect-ratio:1.9;object-fit:cover}.place-photo figcaption{padding-block:.3rem}
+@media(max-width:720px){
+  .sitebar .wide{width:min(100% - 2rem,1200px)}.home-landing h1{font-size:clamp(2.3rem,10.5vw,3.15rem);line-height:1.04}.home-landing p{font-size:.96rem}.home-landing .search{margin-top:1.25rem}.featured{margin-top:1rem;gap:.65rem}.featured a{font-size:.85rem}
+  .theme-a .home-top,.theme-b .home-top{grid-template-columns:minmax(0,1fr);min-height:0}.theme-a .home-media{min-height:0;height:220px}.theme-a .home-media img{object-position:50% 54%}.theme-a .home-landing .shelf{grid-template-columns:repeat(6,minmax(0,1fr));padding:.45rem .6rem .7rem}.theme-a .jacket:nth-child(n+13){display:none}
+  .theme-c .home-top{padding:1.6rem .2rem 1rem}.theme-c .shelf{grid-template-columns:repeat(5,minmax(0,1fr));padding:1rem .2rem 1.8rem;row-gap:.9rem}.shelf .jacket strong{font-size:.79rem}.shelf .jacket small{font-size:.57rem}
+  .theme-b .home-media{position:relative;inset:auto;height:205px;grid-row:1}.theme-b .home-copy{padding:1.1rem;margin:0;max-width:none}.theme-a #work .split,.theme-b #work .split,.theme-b #edit .split,.theme-c #edit .split{grid-template-columns:minmax(0,1fr)}.theme-b #edit .split>aside{order:1}.theme-c #work .split article{display:block}.theme-a #records .split{gap:1rem}
+}
+.home-copy h1,.home-copy p{word-break:keep-all}.home-copy h1{letter-spacing:-.052em;word-spacing:.06em}
+</style></head><body class="theme-c">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="sitebar"><div class="wide"><a class="brand" href="#home">BookHop</a><nav class="nav" aria-label="주 메뉴"><a data-group="home" href="#home" aria-current="page">홈</a><a data-group="explore" href="#results">탐색</a><a data-group="trips" href="#trips">내 여행</a><a data-group="account" href="#account">내 정보</a></nav><span class="descriptor">BookHop 시안 C</span></div></header>
+<main class="wide" id="main">
+<section id="home" class="screen" data-group="home">
+<div class="home-landing"><div class="home-top"><div class="home-copy"><h1 tabindex="-1">읽은 책과 갈 곳을<br>한곳에 모으다</h1><p>작품을 찾아 실제 장소를 확인하고 나만의 코스로 저장하세요.</p><form class="search" action="#results"><input id="query" type="search" aria-label="작품 제목 또는 작가" placeholder="작품 제목 또는 작가"><button class="primary">작품 검색</button></form></div></div>
+<div class="shelf" aria-hidden="true"><div class="jacket"><strong>태백산맥</strong><small>조정래</small></div><div class="jacket"><strong>동백꽃</strong><small>김유정</small></div><div class="jacket"><strong>소나기</strong><small>황순원</small></div><div class="jacket"><strong>토지</strong><small>박경리</small></div><div class="jacket"><strong>메밀꽃 필 무렵</strong><small>이효석</small></div><div class="jacket"><strong>무녀도</strong><small>김동리</small></div><div class="jacket"><strong>탁류</strong><small>채만식</small></div><div class="jacket"><strong>날개</strong><small>이상</small></div><div class="jacket"><strong>하늘과 바람과 별과 시</strong><small>윤동주</small></div><div class="jacket"><strong>김약국의 딸들</strong><small>박경리</small></div></div></div>
+<div class="featured"><div><h2>태백산맥</h2><p>조정래 · 전남 보성 벌교</p></div><a class="button" href="#results" data-featured>추천 작품 살펴보기</a></div>
+</section><section id="results" class="screen" data-group="explore"><header class="page-head"><h1 tabindex="-1">작품 탐색</h1><form class="search" action="#results"><input id="search-again" type="search" aria-label="작품 제목 또는 작가" placeholder="작품 제목 또는 작가"><button class="primary">검색</button></form></header><div id="result"><a class="book-preview" href="#work"><strong>태백산맥</strong><small>조정래</small><span aria-hidden="true">›</span></a></div><p id="no-result" hidden>일치하는 작품이 없습니다. 제목이나 작가 이름을 바꿔 검색하세요.</p></section>
+<section id="work" class="screen" data-group="explore"><a class="back" href="#results">작품 탐색</a><header class="page-head"><h1 tabindex="-1">태백산맥</h1><p>조정래 장편소설 · 전남 보성 벌교</p></header><div class="split"><article><h2>작품과 벌교</h2><p>벌교를 주요 무대로 삼은 장편소설. 작품의 장소와 집필 자료가 남은 시설을 함께 살펴볼 수 있습니다.</p><a class="button primary" href="#map">문학 지도 보기</a></article><div><h2>작품과 연결된 장소</h2><ul class="rows"><li><a href="#place-0"><span class="number">1</span><span><strong>태백산맥문학관</strong><small>작가·작품 관련 시설</small></span><span aria-hidden="true">›</span></a></li><li><a href="#place-1"><span class="number">2</span><span><strong>현부자네 집</strong><small>작품 속 장소의 모델</small></span><span aria-hidden="true">›</span></a></li><li><a href="#place-2"><span class="number">3</span><span><strong>벌교 홍교</strong><small>작품에 등장하는 실제 장소</small></span><span aria-hidden="true">›</span></a></li></ul></div></div></section>
+<section id="map" class="screen" data-group="explore"><a class="back" href="#work">태백산맥 작품 상세</a><header class="page-head"><h1 tabindex="-1">문학 지도</h1><p>태백산맥에 연결된 벌교 장소</p></header><div class="switch" aria-label="지도와 목록 전환"><button data-map-view="map" aria-pressed="true">지도</button><button data-map-view="list" aria-pressed="false">목록</button></div><div class="split map-layout" id="map-layout" data-view="map"><div class="map-list"><h2>장소 목록</h2><ul class="rows"><li><a href="#place-0"><span class="number">1</span><span><strong>태백산맥문학관</strong><small>작가·작품 관련 시설</small></span><span aria-hidden="true">›</span></a></li><li><a href="#place-1"><span class="number">2</span><span><strong>현부자네 집</strong><small>작품 속 장소의 모델</small></span><span aria-hidden="true">›</span></a></li><li><a href="#place-2"><span class="number">3</span><span><strong>벌교 홍교</strong><small>작품에 등장하는 실제 장소</small></span><span aria-hidden="true">›</span></a></li></ul></div><figure class="atlas"><div class="map-art"><canvas aria-hidden="true" width="800" height="480"></canvas><a class="pin p0" data-name="문학관" href="#place-0" aria-label="태백산맥문학관 상세">1</a><a class="pin p1" data-name="현부자네 집" href="#place-1" aria-label="현부자네 집 상세">2</a><a class="pin p2" data-name="홍교" href="#place-2" aria-label="벌교 홍교 상세">3</a><span class="map-region">보성 벌교</span></div><figcaption>벌교의 문학 장소를 보여주는 개략도입니다. 실제 위치와 경로는 장소 상세에서 확인할 수 있습니다.</figcaption></figure></div></section>
+<section id="place-0" class="screen" data-group="explore">
+ <a class="back" href="#map">문학 지도</a><header class="page-head"><p>작가·작품 관련 시설</p><h1 tabindex="-1">태백산맥문학관</h1></header>
+ <div class="split"><article><h2>작품과의 연결</h2><p>조정래의 『태백산맥』 육필 원고와 집필 자료를 전시한다.</p><a class="source" href="https://access.visitkorea.or.kr/ms/detail.do?cotId=2dce19c1-12f5-40bc-87ec-381183b6dad1" target="_blank" rel="noopener noreferrer">공식 출처 보기</a><p class="subtle">자료 확인 기준 2026.12.15</p></article>
+ <aside class="panel"><h2>방문 정보</h2><p>벌교읍 홍암로 89-19</p><p>동절기 09:00–17:00, 월요일 휴관 안내</p><div class="actions"><button class="primary" data-add="0">코스에 담기</button><a class="button" href="https://map.naver.com/p/search/태백산맥문학관" target="_blank" rel="noopener noreferrer">외부 길찾기</a></div></aside></div></section><section id="place-1" class="screen" data-group="explore">
+ <a class="back" href="#map">문학 지도</a><header class="page-head"><p>작품 속 장소의 모델</p><h1 tabindex="-1">현부자네 집</h1></header>
+ <div class="split"><article><h2>작품과의 연결</h2><p>보성군 안내는 이 집을 소설의 첫 장면에 나오는 현부자네 집의 모델로 설명한다.</p><a class="source" href="https://tour.boseong.go.kr/tbsm/novel/beolgyo" target="_blank" rel="noopener noreferrer">공식 출처 보기</a><p class="subtle">자료 확인 기준 2026.12.15</p></article>
+ <aside class="panel"><h2>방문 정보</h2><p>벌교읍 홍암로 89-28 일원</p><p>내부 관람 가능 여부 미확인</p><div class="actions"><button class="primary" data-add="1">코스에 담기</button><a class="button" href="https://map.naver.com/p/search/현부자네%20집" target="_blank" rel="noopener noreferrer">외부 길찾기</a></div></aside></div></section><section id="place-2" class="screen" data-group="explore">
+ <a class="back" href="#map">문학 지도</a><header class="page-head"><p>작품에 등장하는 실제 장소</p><h1 tabindex="-1">벌교 홍교</h1></header>
+ <div class="split"><article><h2>작품과의 연결</h2><p>보성군은 소설 속 횡갯다리를 현재 벌교 홍교와 연결해 소개한다.</p><a class="source" href="https://tour.boseong.go.kr/tbsm/novel/beolgyo" target="_blank" rel="noopener noreferrer">공식 출처 보기</a><p class="subtle">자료 확인 기준 2026.12.15</p></article>
+ <aside class="panel"><h2>방문 정보</h2><p>보성군 벌교읍 벌교리 154-1</p><p>현장 접근 조건 미확인</p><div class="actions"><button class="primary" data-add="2">코스에 담기</button><a class="button" href="https://map.naver.com/p/search/벌교%20홍교" target="_blank" rel="noopener noreferrer">외부 길찾기</a></div></aside></div></section>
+<section id="edit" class="screen" data-group="trips"><header class="page-head"><h1 tabindex="-1">코스 편집</h1></header><div class="split"><div><label class="field"><span class="label">코스 이름</span><input id="course-name" value="태백산맥 벌교 산책" maxlength="60"></label><ol class="rows" id="ordered"></ol><p class="note" id="empty-course" hidden>작품 상세나 문학 지도에서 첫 장소를 담아보세요.</p><div class="actions"><a class="button" id="add-more" href="#work">장소 더 담기</a><button class="primary" id="save">코스 저장</button></div><p class="status" id="edit-status" role="status"></p></div><aside class="panel"><h2>일정 옵션</h2><div class="actions"><button data-gate="Plus에서 날짜·시간·메모와 일정 충돌 안내를 사용할 수 있습니다.">고급 편집</button><button data-gate="로그인 후 최초 1회 체험이 제공됩니다. 이후 Plus 권한이 필요합니다.">AI 일정</button></div></aside></div></section>
+<section id="trips" class="screen" data-group="trips"><header class="page-head"><h1 tabindex="-1">내 여행</h1><p>저장한 코스를 다시 열 수 있습니다.</p></header><h2>내 코스</h2><p id="limit" class="meta"></p><p id="saved-status" role="status"></p><ul id="saved-list" class="rows"></ul><p id="no-trips">저장한 코스가 없습니다. 작품의 장소를 찾아 코스에 담아보세요.</p><div class="actions"><a class="button" href="#work">작품 살펴보기</a><a class="button" href="#records">여행 기록</a></div></section>
+<section id="course" class="screen" data-group="trips"><a class="back" href="#trips">내 코스</a><header class="page-head"><h1 id="course-heading" tabindex="-1">코스 상세</h1></header><p id="course-empty">내 코스에서 저장한 코스를 선택하세요.</p><div id="course-body" hidden><h2>방문 순서</h2><ol id="course-stops" class="rows"></ol><div class="actions"><a class="button" href="#edit" id="edit-saved">코스 편집</a><a class="button primary" href="#records">여행 기록</a></div></div></section>
+<section id="records" class="screen" data-group="trips"><a class="back" href="#trips">내 여행</a><header class="page-head"><h1 tabindex="-1">여행 기록</h1><p>방문 기록과 만들어 둔 결과물을 확인하세요.</p></header><div class="split"><div><h2>내 기록</h2><p class="note">아직 만든 결과물이 없습니다.</p></div><aside class="panel"><h2>사진과 감상</h2><div class="actions"><button data-gate="방문 여부·사진·일기·감상 관리는 Plus 권한이 필요합니다.">기록 관리</button><button data-gate="기록 제작은 Plus 또는 단건 제작권이 필요합니다.">기록 제작</button><button data-gate="테마 네컷은 Plus 또는 단건 네컷 제작권이 필요합니다.">테마 네컷</button></div></aside></div></section>
+<section id="account" class="screen" data-group="account"><header class="page-head"><h1 tabindex="-1">내 정보</h1></header><div class="actions"><a class="button" href="#trips">내 코스</a><a class="button" href="#records">여행 기록</a></div></section>
+<details class="design"><summary>시안 C · 문학 자료실 디자인 설명</summary><dl><dt>참고 스타일</dt><dd>Refero Styles의 Literal</dd><dt>의도</dt><dd>Literal의 밝은 여백, 가운데에 모인 검색과 초록색 주요 버튼, 들쭉날쭉하게 놓인 표지 배열에서 출발했다. 상세 화면은 읽기 순서에 맞춰 한 열로 배치했다.</dd><dt>장점</dt><dd>검색 결과와 근거·방문 정보를 빠르게 훑을 수 있고, 작품 수가 늘어도 목록 구조를 유지하기 쉽다.</dd><dt>단점</dt><dd>정보 화면은 절제된 편이라 여행지의 분위기는 장소 상세에서 전달해야 한다. 목록이 길어지면 탐색 위치를 유지하는 것이 중요하다.</dd><dt>표지</dt><dd>홈의 한국 문학 표지 배열은 시안을 위해 새로 그린 타이포그래피이며 실제 출판사 표지가 아닙니다.</dd><dt>실행 범위</dt><dd>작품 한 편과 장소 세 곳으로 탐색과 코스 저장을 시연합니다. 지도는 개략도입니다. 인증·권한 안내는 시연 상태이며 결제·AI·기록 제작은 연결되어 있지 않습니다.</dd></dl></details>
+</main>
+<dialog id="login" aria-labelledby="login-title"><h2 id="login-title">코스를 저장하려면 로그인하세요</h2><p>시안에서는 인증 화면에서 돌아오는 흐름을 확인할 수 있습니다.</p><div class="actions"><button class="primary" id="demo-login">시안용 로그인</button><form method="dialog"><button>취소</button></form></div></dialog>
+<dialog id="gate" aria-labelledby="gate-title"><h2 id="gate-title">이용 권한</h2><p id="gate-copy"></p><form class="actions" method="dialog"><button>닫기</button></form></dialog>
+<dialog id="limit-dialog" aria-labelledby="limit-title"><h2 id="limit-title">무료 저장 한도에 도달했습니다</h2><p>무료 코스는 최대 3개까지 저장할 수 있습니다. Plus는 코스 저장 한도가 없습니다.</p><form class="actions" method="dialog"><button>편집으로 돌아가기</button></form></dialog>
+<script>
+document.documentElement.classList.add('js');
+const names = ["태백산맥문학관", "현부자네 집", "벌교 홍교"];
+const $ = id => document.getElementById(id);
+const pages = [...document.querySelectorAll('.screen')];
+const key = 'bookhop-concept-c';
+const stored = (() => {try {return JSON.parse(localStorage.getItem(key)) || [];} catch {return [];} })();
+let saved = Array.isArray(stored) ? stored : [];
+let order = [];
+let editingId = null;
+let active = null;
+let signedIn = false;
+let returnTo = 'work';
+let query = '';
+let dirty = false;
+function node(tag, value, className) {
+  const result = document.createElement(tag);
+  result.textContent = value;
+  if (className) result.className = className;
+  return result;
+}
+function link(label, hash) {
+  const item = node('a', label, 'button');
+  item.href = '#' + hash;
+  return item;
+}
+function hasResult() {
+  const value = query.replace(/\s/g,'');
+  return !value || ['태백산맥','조정래'].some(name => name.includes(value));
+}
+function renderSearch() {
+  $('search-again').value = query;
+  $('result').hidden = !hasResult();
+  $('no-result').hidden = hasResult();
+}
+function renderEditor() {
+  const list = $('ordered');
+  list.replaceChildren();
+  order.forEach((id, index) => {
+    const row = node('li', '', 'course-row');
+    row.append(node('span', index + 1, 'number'), node('strong', names[id]));
+    const actions = node('div', '', 'actions');
+    for (const [label, move] of [['위로',-1],['아래로',1],['제거',0]]) {
+      const button = node('button', label);
+      button.type = 'button';
+      button.setAttribute('aria-label', names[id] + ' ' + label);
+      button.disabled = move !== 0 && order[index+move] === undefined;
+      button.onclick = () => {
+        if (!move) order.splice(index,1);
+        else [order[index],order[index+move]] = [order[index+move],order[index]];
+        dirty = true;
+        renderEditor();
+        const updated = list.children[Math.min(Math.max(index+move,0),list.children.length-1)];
+        (updated?.querySelector('button:not([disabled])') || $('course-name')).focus();
+      };
+      actions.append(button);
+    }
+    row.append(actions);
+    list.append(row);
+  });
+  $('empty-course').hidden = order.length > 0;
+  $('save').disabled = !order.length;
+}
+function renderTrips() {
+  const list = $('saved-list');
+  list.replaceChildren();
+  $('limit').textContent = '무료 코스 ' + saved.length + ' / 3';
+  $('no-trips').hidden = saved.length > 0;
+  saved.forEach(course => {
+    const item = node('li','');
+    const anchor = link(course.title, 'course');
+    anchor.onclick = () => {active = course.id; renderCourse();};
+    item.append(anchor);
+    list.append(item);
+  });
+}
+function renderCourse() {
+  const course = saved.find(candidate => candidate.id === active) || saved[0];
+  $('course-body').hidden = !course;
+  $('course-empty').hidden = !!course;
+  if (!course) return;
+  active = course.id;
+  $('course-heading').textContent = course.title;
+  $('course-stops').replaceChildren(...course.order.map((id,i)=>{
+    const item = node('li','');
+    item.append(link((i+1) + '. ' + names[id], 'place-'+id));
+    return item;
+  }));
+  $('edit-saved').onclick = () => {
+    editingId = course.id;
+    order = [...course.order];
+    $('course-name').value = course.title;
+    dirty = false;
+  };
+}
+function show() {
+  const id = location.hash.slice(1) || 'home';
+  const page = pages.find(item=>item.id===id) || $('home');
+  pages.forEach(item=>item.hidden = item!==page);
+  document.querySelectorAll('.nav a').forEach(item=>{
+    if(item.dataset.group===page.dataset.group) item.setAttribute('aria-current','page');
+    else item.removeAttribute('aria-current');
+  });
+  if (page.id==='results') renderSearch();
+  if (page.id==='edit') renderEditor();
+  if (page.id==='trips') renderTrips();
+  if (page.id==='course') renderCourse();
+  window.scrollTo(0,0);
+  if(location.hash) page.querySelector('h1')?.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-featured]').forEach(anchor=>anchor.onclick=()=>{
+  query = '태백산맥';
+});
+document.querySelectorAll('.search').forEach(form=>form.addEventListener('submit',event=>{
+  event.preventDefault();
+  query = form.querySelector('input').value.trim();
+  if(location.hash==='#results') renderSearch();
+  else location.hash='results';
+}));
+document.querySelectorAll('[data-add]').forEach(button=>button.onclick=()=>{
+  const id = Number(button.dataset.add);
+  returnTo = 'place-'+id;
+  if(!order.includes(id)) {order.push(id);dirty=true;}
+  location.hash='edit';
+});
+$('add-more').onclick=()=>{$('add-more').setAttribute('href','#'+returnTo);};
+$('course-name').oninput=()=>{dirty=true;};
+$('save').onclick=()=>{
+  if(!signedIn) {$('login').showModal();return;}
+  const title = $('course-name').value.trim();
+  if(!title) {$('edit-status').textContent='코스 이름을 입력하세요.';$('course-name').focus();return;}
+  const current = saved.some(course=>course.id===editingId);
+  if(!current && saved.length>=3) {$('limit-dialog').showModal();return;}
+  const next = {title,order:[...order],id:current?editingId:Date.now()};
+  const collection = current?saved.map(course=>course.id===editingId?next:course):[...saved,next];
+  try {localStorage.setItem(key,JSON.stringify(collection));}
+  catch {$('edit-status').textContent='브라우저 저장에 실패했습니다. 이 화면에서 다시 저장할 수 있습니다.';return;}
+  saved = collection;
+  active = next.id;
+  editingId = null;
+  order = [];
+  dirty = false;
+  $('saved-status').textContent='이 브라우저에 코스를 저장했습니다.';
+  location.hash='trips';
+};
+$('demo-login').onclick=()=>{
+  signedIn=true;
+  $('login').close();
+  $('edit-status').textContent='시안용 인증 상태입니다. 코스를 저장할 수 있습니다.';
+  $('save').focus();
+};
+document.querySelectorAll('[data-gate]').forEach(button=>button.onclick=()=>{
+  $('gate-title').textContent=button.textContent;
+  $('gate-copy').textContent=button.dataset.gate;
+  $('gate').showModal();
+});
+document.querySelectorAll('[data-map-view]').forEach(button=>button.onclick=()=>{
+  $('map-layout').dataset.view=button.dataset.mapView;
+  document.querySelectorAll('[data-map-view]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+});
+window.addEventListener('hashchange',show);
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
+document.querySelectorAll('canvas').forEach(canvas=>{
+  const ctx=canvas.getContext('2d');
+  const styles=getComputedStyle(canvas);
+  ctx.fillStyle=styles.getPropertyValue('--land');
+  ctx.fillRect(0,0,800,480);
+  ctx.strokeStyle=styles.getPropertyValue('--line');
+  ctx.lineWidth=1;
+  for(let i=-5;i<13;i++) {
+    ctx.beginPath();
+    ctx.moveTo(i*115,0);
+    ctx.lineTo(i*115+340,480);
+    ctx.stroke();
+  }
+  for(let i=35;i<480;i+=53) {
+    ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(800,i-42);ctx.stroke();
+  }
+  ctx.strokeStyle=styles.getPropertyValue('--water');
+  ctx.lineWidth=105;
+  ctx.beginPath();ctx.moveTo(440,-30);ctx.bezierCurveTo(660,120,360,226,524,326);ctx.bezierCurveTo(670,416,850,405,845,500);ctx.stroke();
+  ctx.strokeStyle=styles.getPropertyValue('--accent');
+  ctx.lineWidth=3;ctx.setLineDash([9,8]);
+  ctx.beginPath();ctx.moveTo(144,326);ctx.lineTo(199,260);ctx.lineTo(288,173);ctx.lineTo(354,220);ctx.lineTo(460,242);ctx.lineTo(608,250);ctx.stroke();
+});
+show();
+</script>
+</body></html>

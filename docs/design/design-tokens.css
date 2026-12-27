@@ -1,0 +1,124 @@
+/* BookHop 디자인 시스템 초안. 시연 페이지에서 사용하는 라이트 테마. */
+:root {
+  color-scheme: light;
+
+  /* 승인본 C안의 실제 렌더링 색상 */
+  --bh-bg: #ffffff;
+  --bh-surface: #ffffff;
+  --bh-subtle: #f3f4ef;
+  --bh-text: #1e2a21;
+  --bh-text-muted: #4b5950;
+  --bh-divider: #adb6aa;
+  --bh-primary: #073a32;
+  --bh-on-primary: #ffffff;
+  --bh-focus: #864026;
+  --bh-map-land: #ccd8cf;
+  --bh-map-water: #d9e5df;
+  --bh-scrim: rgb(0 0 0 / 55%);
+
+  /* 기능 상태와 조작부의 대비를 위한 보완 제안 */
+  --bh-primary-hover: #0f4d42;
+  --bh-primary-pressed: #042c25;
+  --bh-border-control: #69786f;
+  --bh-selected-bg: #e7eee5;
+  --bh-disabled-bg: #ecefeb;
+  --bh-disabled-text: #57635a;
+  --bh-success-text: #205d40;
+  --bh-success-bg: #e7eee5;
+  --bh-warning-text: #704000;
+  --bh-warning-bg: #fff3da;
+  --bh-error-text: #922d2d;
+  --bh-error-bg: #fff0ee;
+  --bh-info-text: #254755;
+  --bh-info-bg: #eaf3f6;
+
+  --bh-font-ui: system-ui, -apple-system, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --bh-font-cover: Georgia, "AppleMyungjo", Batang, serif;
+  --bh-type-xs: .75rem;
+  --bh-type-sm: .875rem;
+  --bh-type-body: 1rem;
+  --bh-type-control: .9375rem;
+  --bh-type-h3: 1.25rem;
+  --bh-type-h2: clamp(1.5rem, 2.4vw, 1.75rem);
+  --bh-type-h1: clamp(1.75rem, 4vw, 3.5rem);
+  --bh-type-hero: clamp(2.1rem, 4.8vw, 4.55rem);
+  --bh-leading-body: 1.6;
+  --bh-leading-meta: 1.5;
+  --bh-leading-heading: 1.18;
+  --bh-leading-hero: 1.06;
+  --bh-tracking-heading: -.04em;
+  --bh-tracking-hero: -.052em;
+  --bh-tracking-body: 0;
+  --bh-weight-body: 400;
+  --bh-weight-control: 600;
+  --bh-weight-heading: 700;
+
+  --bh-space-1: .25rem;
+  --bh-space-2: .5rem;
+  --bh-space-3: .75rem;
+  --bh-space-4: 1rem;
+  --bh-space-5: 1.25rem;
+  --bh-space-6: 1.5rem;
+  --bh-space-8: 2rem;
+  --bh-space-10: 2.5rem;
+  --bh-space-12: 3rem;
+  --bh-space-16: 4rem;
+  --bh-radius-control: .5rem;
+  --bh-radius-media: .25rem;
+  --bh-radius-panel: .5rem;
+  --bh-radius-dialog: .75rem;
+  --bh-border-width: 1px;
+
+  --bh-target: 2.75rem;
+  --bh-field-height: 3rem;
+  --bh-list-row: 4rem;
+  --bh-pin-visual: 2rem;
+  --bh-focus-width: 3px;
+  --bh-focus-offset: 3px;
+  --bh-content-width: 75rem;
+  --bh-prose-width: 42rem;
+  --bh-dialog-width: 28rem;
+  --bh-grid-columns: 4;
+  --bh-grid-gap: 1rem;
+  --bh-page-gutter: 1rem;
+  --bh-section-gap: 2rem;
+  --bh-topbar: 3.5rem;
+  --bh-bottom-nav: 3.75rem;
+  --bh-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --bh-bottom-clearance: calc(var(--bh-bottom-nav) + var(--bh-safe-bottom));
+  --bh-map-height: 20rem;
+  --bh-layer-nav: 10;
+  --bh-motion-fast: 120ms;
+  --bh-motion-normal: 180ms;
+  --bh-motion-ease: ease-out;
+}
+
+/* CSS custom properties cannot supply media query conditions. */
+@media (min-width: 721px) {
+  :root {
+    --bh-grid-columns: 8;
+    --bh-grid-gap: 1.25rem;
+    --bh-page-gutter: 1.25rem;
+    --bh-section-gap: 3rem;
+    --bh-topbar: 4.5rem;
+    --bh-bottom-clearance: 0px;
+    --bh-map-height: 24rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --bh-grid-columns: 12;
+    --bh-grid-gap: 1.5rem;
+    --bh-page-gutter: 1.5rem;
+    --bh-section-gap: 4rem;
+    --bh-map-height: 30rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bh-motion-fast: 0ms;
+    --bh-motion-normal: 0ms;
+  }
+}

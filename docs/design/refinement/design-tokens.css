@@ -1,0 +1,26 @@
+@import url("../design-tokens.css");
+
+/* BookHop refinement: editorial surface and navigation. */
+:root {
+  --bh-paper: #faf8f2;
+  --bh-tinted: #eaece4;
+  --bh-rule: #cdd1c7;
+  --bh-text: #18291f;
+  --bh-primary: #124637;
+  --bh-focus: #8e472b;
+  --bh-moss: #597263;
+  --bh-map-land: #e8eddf;
+  --bh-map-water: #bcd4d4;
+  --bh-display: "AppleMyungjo", Batang, Georgia, serif;
+  --bh-wordmark: Georgia, "AppleMyungjo", serif;
+  --bh-display-home: clamp(2.85rem, 6.8vw, 6.25rem);
+  --bh-display-screen: clamp(2.35rem, 5vw, 4.5rem);
+  --bh-display-track: -.064em;
+  --bh-content-width: 76rem;
+  --bh-search-width: 36rem;
+  --bh-search-height: 3.5rem;
+  --bh-editorial-gap: clamp(2rem, 5vw, 4.5rem);
+  --bh-radius-control: .5rem;
+  --bh-photo-shadow: 0 16px 40px #18291f17;
+  --bh-cover-shadow: 1px 8px 17px #18291f31;
+}

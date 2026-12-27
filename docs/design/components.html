@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BookHop 디자인 시스템 초안</title>
+<link rel="stylesheet" href="design-tokens.css">
+<style>
+  *,*::before,*::after { box-sizing:border-box }
+  html { scroll-padding-block:var(--bh-space-4) calc(var(--bh-bottom-clearance) + var(--bh-space-4)) }
+  body { margin:0; background:var(--bh-bg); color:var(--bh-text); font:var(--bh-weight-body) var(--bh-type-body)/var(--bh-leading-body) var(--bh-font-ui) }
+  h1,h2,h3,p { margin:0; overflow-wrap:anywhere; word-break:keep-all }
+  h1,h2,h3 { font-weight:var(--bh-weight-heading); line-height:var(--bh-leading-heading); letter-spacing:var(--bh-tracking-heading) }
+  h1 { font-size:var(--bh-type-h1) } h2 { font-size:var(--bh-type-h2) } h3 { font-size:var(--bh-type-h3) }
+  a { color:var(--bh-primary); text-underline-offset:.18em; overflow-wrap:anywhere }
+  button,input { font:inherit; color:inherit }
+  :focus-visible { outline:var(--bh-focus-width) solid var(--bh-focus); outline-offset:var(--bh-focus-offset) }
+  .wrap { width:min(calc(100% - 2 * var(--bh-page-gutter)),var(--bh-content-width)); margin-inline:auto }
+  .bar { border-bottom:1px solid var(--bh-divider) }
+  .bar .wrap { min-height:var(--bh-topbar); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--bh-space-2) }
+  .brand { font-weight:var(--bh-weight-heading); font-size:var(--bh-type-h3) }
+  .nav { display:flex; flex-wrap:wrap; gap:var(--bh-space-2); background:var(--bh-surface) }
+  .nav a { display:grid; min-height:var(--bh-target); place-items:center; padding:var(--bh-space-1); font-size:var(--bh-type-sm) }
+  main { padding-block:var(--bh-space-8) calc(var(--bh-bottom-clearance) + var(--bh-space-8)) }
+  main > section { margin-top:var(--bh-section-gap); padding-top:var(--bh-space-6); border-top:1px solid var(--bh-divider) }
+  .lede { margin-top:var(--bh-space-3); max-width:var(--bh-prose-width); color:var(--bh-text-muted) }
+  .grid { display:grid; grid-template-columns:repeat(var(--bh-grid-columns),minmax(0,1fr)); gap:var(--bh-grid-gap); margin-top:var(--bh-space-4) }
+  .wide,.half,.map,.stops { grid-column:1/-1; min-width:0 }
+  .stack { display:grid; gap:var(--bh-space-3); align-content:start }
+  .panel { padding:var(--bh-space-4); border:1px solid var(--bh-divider); border-radius:var(--bh-radius-panel); background:var(--bh-surface); min-width:0 }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--bh-space-2) }
+  .control { display:inline-flex; align-items:center; justify-content:center; gap:var(--bh-space-2); padding:var(--bh-space-2) var(--bh-space-3); min-width:var(--bh-target); min-height:var(--bh-target); border:1px solid var(--bh-border-control); border-radius:var(--bh-radius-control); text-decoration:none; font-size:var(--bh-type-control); font-weight:var(--bh-weight-control); background:var(--bh-surface); color:var(--bh-text); transition:background-color var(--bh-motion-fast) var(--bh-motion-ease),border-color var(--bh-motion-fast) var(--bh-motion-ease); text-align:center; cursor:pointer }
+  .control:hover { background:var(--bh-subtle) }
+  .control:active,.control[aria-pressed=true] { background:var(--bh-selected-bg); box-shadow:inset 0 0 0 1px var(--bh-primary) }
+  .primary { color:var(--bh-on-primary); background:var(--bh-primary); border-color:var(--bh-primary) }
+  .primary:hover { background:var(--bh-primary-hover) }
+  .primary:active { background:var(--bh-primary-pressed) }
+  .control:disabled { background:var(--bh-disabled-bg); color:var(--bh-disabled-text); cursor:default; box-shadow:none }
+  .field { display:grid; gap:var(--bh-space-2); font-weight:var(--bh-weight-control) }
+  .field input { width:100%; min-height:var(--bh-field-height); border:1px solid var(--bh-border-control); border-radius:var(--bh-radius-control); padding:var(--bh-space-2) var(--bh-space-3); background:var(--bh-surface) }
+  .field input[aria-invalid=true] { border-color:var(--bh-error-text) }
+  .field-row { display:flex; flex-wrap:wrap; align-items:end; gap:var(--bh-space-2) }
+  .field-row .field { flex:1 1 14rem }
+  .meta { color:var(--bh-text-muted); font-size:var(--bh-type-sm); line-height:var(--bh-leading-meta) }
+  .list { padding:0; margin:0; list-style:none }
+  .list > li { border-bottom:1px solid var(--bh-divider) }
+  .list-link { min-height:var(--bh-list-row); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--bh-space-2); padding:var(--bh-space-2); color:var(--bh-text); text-decoration:none }
+  .list-link:hover { background:var(--bh-subtle); text-decoration:underline }
+  .map-canvas { position:relative; min-height:var(--bh-map-height); display:grid; place-content:center; padding:var(--bh-space-4); background:var(--bh-map-land); border-radius:var(--bh-radius-media) }
+  .map-canvas p { position:absolute; top:var(--bh-space-3); left:var(--bh-space-3); padding:var(--bh-space-1) var(--bh-space-2); background:var(--bh-surface); border-radius:var(--bh-radius-media) }
+  .pins { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--bh-space-4) }
+  .pin { width:var(--bh-target); min-height:var(--bh-target); padding:0; border-radius:50% }
+  .pin span { display:grid; place-items:center; width:var(--bh-pin-visual); height:var(--bh-pin-visual) }
+  .preview-fill { height:.875rem; background:var(--bh-disabled-bg); border-radius:var(--bh-radius-media); width:min(70%,18rem) }
+  .preview-fill + .preview-fill { width:min(44%,12rem) }
+  .state { padding:var(--bh-space-3); border-radius:var(--bh-radius-panel); border-left:3px solid currentColor }
+  .state p { margin-top:var(--bh-space-1) }
+  .state.info { color:var(--bh-info-text); background:var(--bh-info-bg) }
+  .state.good { color:var(--bh-success-text); background:var(--bh-success-bg) }
+  .state.warn { color:var(--bh-warning-text); background:var(--bh-warning-bg) }
+  .state.error { color:var(--bh-error-text); background:var(--bh-error-bg) }
+  .status-line { min-height:1.6em }
+  summary { min-height:var(--bh-target); padding-block:var(--bh-space-2); cursor:pointer }
+  .ordered { list-style:none; padding:0; margin:0 }
+  .ordered li { display:flex; flex-wrap:wrap; gap:var(--bh-space-2); justify-content:space-between; align-items:center; min-height:var(--bh-list-row); border-bottom:1px solid var(--bh-divider); padding:var(--bh-space-2) 0 }
+  .ordered li strong { min-width:0; flex:1 1 9rem }
+  dialog { width:min(calc(100% - 2 * var(--bh-page-gutter)),var(--bh-dialog-width)); max-height:calc(100% - 2 * var(--bh-page-gutter)); border:1px solid var(--bh-border-control); border-radius:var(--bh-radius-dialog); padding:var(--bh-space-6); color:var(--bh-text); background:var(--bh-surface) }
+  dialog::backdrop { background:var(--bh-scrim) }
+  .skip { position:absolute; top:0; left:var(--bh-space-4); padding:var(--bh-space-3); background:var(--bh-surface); transform:translateY(-150%) }
+  .skip:focus { transform:none }
+  [hidden] { display:none!important }
+  @media (max-width:720px) {
+    .nav { position:fixed; z-index:var(--bh-layer-nav); inset:auto 0 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; border-top:1px solid var(--bh-divider); min-height:var(--bh-bottom-clearance); padding-bottom:var(--bh-safe-bottom) }
+    .nav a { text-align:center; padding-inline:var(--bh-space-1) }
+  }
+  @media (min-width:721px) {
+    .half { grid-column:span 4 }
+    .map { grid-column:span 5 }
+    .stops { grid-column:span 3 }
+    .map-pair .stops { min-width:min(240px,100%) }
+  }
+  @media (min-width:1024px) {
+    .half { grid-column:span 6 }
+    .map { grid-column:span 7 }
+    .stops { grid-column:span 5 }
+  }
+
+#home { margin:0 0 var(--bh-section-gap); padding:0; border:0; }
+#home .home-top { text-align:center; padding:var(--bh-space-6) 0 var(--bh-space-8); }
+#home h1 { font-size:var(--bh-type-hero); line-height:var(--bh-leading-hero); letter-spacing:var(--bh-tracking-hero); }
+#home .home-copy p { max-width:32ch; margin:var(--bh-space-3) auto; color:var(--bh-text-muted); }
+#home .search { display:flex; flex-wrap:wrap; gap:var(--bh-space-2); max-width:29rem; margin:var(--bh-space-5) auto 0; }
+#home .search input { flex:1 1 11rem; min-width:0; font:inherit; min-height:var(--bh-field-height); padding:var(--bh-space-2) var(--bh-space-3); border:1px solid var(--bh-border-control); border-radius:var(--bh-radius-control); }
+#home .shelf { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); align-items:center; gap:clamp(.35rem,1.45vw,1.25rem); width:min(100%,66rem); margin:auto; padding:var(--bh-space-8) var(--bh-space-2) var(--bh-space-10); }
+#home .jacket:nth-child(odd) { transform:translateY(16%) rotate(-5deg); }
+#home .jacket:nth-child(3n) { transform:translateY(-8%) rotate(4deg); }
+#home .jacket:nth-child(4n) { transform:translateY(14%) rotate(7deg); }
+#home .featured { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--bh-space-3); max-width:49rem; border-top:1px solid var(--bh-divider); padding-top:var(--bh-space-4); margin:auto; }
+#home .featured p { font-size:var(--bh-type-sm); color:var(--bh-text-muted); }
+@media(max-width:720px) {
+  #home .shelf { grid-template-columns:repeat(5,minmax(0,1fr)); row-gap:var(--bh-space-4); }
+  #home .jacket strong { font-size:.79rem; }
+  #home .jacket small { font-size:.57rem; }
+}
+
+#home { --book-red:#8f262d;--book-gold:#dcae61;--book-blue:#26517a;--book-peach:#f4bb9c;--book-cream:#f6e6c8;--book-teal:#185e59;--book-black:#1a2223;--book-yellow:#e9d56f;--book-indigo:#272f55;--book-display:var(--bh-font-cover);--shadow:rgb(15 29 23 / .17); }
+#home .jacket{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:clip;aspect-ratio: .66;min-width:0;color:var(--book-cream);background:var(--jacket,var(--book-red));padding:clamp(.25rem,1vw,.85rem);box-shadow:3px 5px 10px var(--shadow);text-align:left;isolation:isolate;border-left:3px solid var(--shadow)}
+#home .jacket strong{font-family:var(--book-display);font-size:clamp(.72rem,1.65vw,1.7rem);font-weight:780;letter-spacing:-.075em;line-height:1.18}
+#home .jacket small{font-size:clamp(.52rem,.75vw,.75rem);line-height:1.1;color:inherit}
+#home .jacket::before{content:"";position:absolute;inset:33% 10% 10%;border:1px solid currentColor;border-radius:48% 48% 0 0;opacity:.53;z-index:-1;transform:rotate(-18deg)}
+#home .jacket:nth-child(3n+2)::before{inset:27% 18% 20%;transform:rotate(36deg);border-radius:13%;background:var(--shadow)}
+#home .jacket:nth-child(4n)::before{inset:42% -7% -15%;border-radius:50%;border:12px double currentColor}
+#home .jacket:nth-child(5n)::before{inset:28% 14%;border-radius:0;transform:rotate(-12deg);border:3px double currentColor}
+#home .jacket:nth-child(2){--jacket:var(--book-teal)}
+#home .jacket:nth-child(3){--jacket:var(--book-yellow);color:var(--book-black)}
+#home .jacket:nth-child(4){--jacket:var(--book-indigo)}
+#home .jacket:nth-child(5){--jacket:var(--book-peach);color:var(--book-black)}
+#home .jacket:nth-child(6){--jacket:var(--book-blue)}
+#home .jacket:nth-child(7){--jacket:var(--book-gold);color:var(--book-black)}
+#home .jacket:nth-child(8){--jacket:var(--book-black)}
+#home .jacket:nth-child(9){--jacket:var(--book-cream);color:var(--book-black)}
+#home .jacket:nth-child(10){--jacket:var(--book-teal)}
+#home .jacket:nth-child(11){--jacket:var(--book-gold);color:var(--book-black)}
+#home .jacket:nth-child(12){--jacket:var(--book-red)}
+#home .jacket:nth-child(13){--jacket:var(--book-indigo)}
+#home .jacket:nth-child(14){--jacket:var(--book-peach);color:var(--book-black)}
+#home .jacket:nth-child(15){--jacket:var(--book-blue)}
+#home .jacket:nth-child(16){--jacket:var(--book-cream);color:var(--book-black)}
+#home .jacket:nth-child(17){--jacket:var(--book-teal)}
+#home .jacket:nth-child(18){--jacket:var(--book-yellow);color:var(--book-black)}
+#home .jacket:nth-child(19){--jacket:var(--book-black)}
+#home .jacket:nth-child(20){--jacket:var(--book-red)}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">본문으로 이동</a>
+<header class="bar"><div class="wrap"><span class="brand">BookHop</span>
+  <nav class="nav" aria-label="컴포넌트 예시"><a href="#home">홈</a><a href="#place">지도·장소</a><a href="#course">코스</a><a href="#status">상태</a></nav>
+</div></header>
+<main class="wrap" id="main">
+<section id="home" class="screen" aria-label="승인 C안 홈 화면 예시">
+<div class="home-landing"><div class="home-top"><div class="home-copy"><h1 tabindex="-1">읽은 책과 갈 곳을<br>한곳에 모으다</h1><p>작품을 찾아 실제 장소를 확인하고 나만의 코스로 저장하세요.</p><form class="search" id="home-search" action="#search"><input id="home-query" type="search" aria-label="작품 제목 또는 작가" placeholder="작품 제목 또는 작가"><button class="control primary">작품 검색</button></form></div></div>
+<div class="shelf" aria-hidden="true"><div class="jacket"><strong>태백산맥</strong><small>조정래</small></div><div class="jacket"><strong>동백꽃</strong><small>김유정</small></div><div class="jacket"><strong>소나기</strong><small>황순원</small></div><div class="jacket"><strong>토지</strong><small>박경리</small></div><div class="jacket"><strong>메밀꽃 필 무렵</strong><small>이효석</small></div><div class="jacket"><strong>무녀도</strong><small>김동리</small></div><div class="jacket"><strong>탁류</strong><small>채만식</small></div><div class="jacket"><strong>날개</strong><small>이상</small></div><div class="jacket"><strong>하늘과 바람과 별과 시</strong><small>윤동주</small></div><div class="jacket"><strong>김약국의 딸들</strong><small>박경리</small></div></div></div>
+<div class="featured"><div><h2>태백산맥</h2><p>조정래 · 전남 보성 벌교</p></div><a class="control" href="#search" id="home-featured">추천 작품 살펴보기</a></div>
+</section>
+  <h2>컴포넌트 예시</h2>
+  <p class="lede">C안으로 작품 탐색부터 코스 재열기까지 확인합니다. 입력과 조작 결과는 이 페이지에서만 시연됩니다.</p>
+
+  <section id="search" aria-labelledby="search-title">
+    <h2 id="search-title">작품 탐색</h2>
+    <div class="grid">
+      <div class="half panel stack">
+        <form id="search-form" class="field-row" novalidate>
+          <label class="field" for="query">작품 제목 또는 작가
+            <input id="query" type="search" placeholder="예: 태백산맥" aria-describedby="search-help">
+          </label>
+          <button class="control primary" type="submit">검색</button>
+        </form>
+        <p id="search-help" class="meta status-line" role="status">‘태백산맥’과 ‘조정래’를 검색할 수 있습니다.</p>
+        <ul id="work-result" class="list"><li><a class="list-link" href="#place"><strong>태백산맥</strong><span class="meta">조정래</span></a></li></ul>
+      </div>
+      <div class="half panel stack">
+        <h3>버튼과 전송 상태</h3>
+        <div class="actions">
+          <a class="control primary" href="#course">코스에 담기</a>
+          <a class="control" href="#place">장소 상세</a>
+          <button class="control" type="button" disabled>저장할 장소 없음</button>
+          <button class="control primary" type="button" disabled aria-busy="true">저장 중</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="place" aria-labelledby="place-title">
+    <h2 id="place-title">지도와 장소 근거</h2>
+    <div class="grid map-pair">
+      <div class="wide actions" role="group" aria-label="지도 시연 상태 선택">
+        <button class="control" id="toggle-map" type="button" aria-controls="map-preview" aria-pressed="true">지도 예시</button>
+        <button class="control" id="toggle-fallback" type="button" aria-controls="map-fallback" aria-pressed="false">지도 오류 예시</button>
+      </div>
+      <div class="map stack">
+        <div id="map-preview" class="map-canvas" aria-label="좌표를 사용하지 않는 지도 컴포넌트 시연">
+          <p class="meta">핀 선택 예시</p>
+          <div class="pins"><button class="control pin" type="button" data-place="0" aria-pressed="true" aria-label="1번 현부자네 집"><span>1</span></button>
+          <button class="control pin" type="button" data-place="1" aria-pressed="false" aria-label="2번 벌교 홍교"><span>2</span></button></div>
+        </div>
+        <div class="state warn" id="map-fallback" hidden><strong>지도를 불러오지 못했습니다</strong><p>장소 목록에서 연결 근거를 계속 볼 수 있습니다.</p><button class="control" id="retry-map" type="button">지도 다시 보기</button></div>
+        <div class="panel stack">
+          <h3>장소 목록</h3>
+          <div class="actions" role="group" aria-label="장소 선택">
+            <button type="button" class="control" data-place="0" aria-pressed="true">현부자네 집</button>
+            <button type="button" class="control" data-place="1" aria-pressed="false">벌교 홍교</button>
+            <button type="button" class="control" data-place="2" aria-pressed="false">벌교 일대 · 지역 배경</button>
+          </div>
+        </div>
+      </div>
+      <article class="stops panel stack" aria-labelledby="place-name">
+        <h3 id="place-name">현부자네 집</h3>
+        <p id="place-relation" class="meta">작품 속 장소의 실제 모델</p>
+        <p id="place-evidence">보성군 문학관 안내는 이 집을 소설 첫 장면의 모델로 소개합니다.</p>
+        <p><a href="https://www.boseong.go.kr/tbsm/novel/beolgyo">보성군 문학관 출처</a> <span class="meta">확인일 2026.12.15</span></p>
+        <p id="place-visit" class="meta">벌교읍 홍암로 89-28 일원 · 내부 관람 미확인</p>
+        <p id="place-limit" class="state info" hidden>특정 목적지를 확인하기 어려워 핀과 길찾기를 제공할 수 없습니다.</p>
+        <div class="actions">
+          <a class="control primary" id="place-add" href="#course">코스 편집 보기</a>
+          <a class="control" id="place-directions" href="https://map.naver.com/p/search/%EB%B3%B4%EC%84%B1%EA%B5%B0%20%EB%B2%8C%EA%B5%90%EC%9D%8D%20%ED%99%8D%EC%95%94%EB%A1%9C%2089-28">외부 지도 열기</a>
+        </div>
+        <p id="map-status" class="meta status-line" role="status"></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="course" aria-labelledby="course-title">
+    <h2 id="course-title">코스 편집과 현장 재열기</h2>
+    <div class="grid">
+      <div class="half panel stack">
+        <h3>방문 순서</h3>
+        <ol id="editor" class="ordered">
+          <li><strong>현부자네 집</strong><div class="actions"><button class="control" type="button" data-move="up">위로</button><button class="control" type="button" data-move="down">아래로</button></div></li>
+          <li><strong>벌교 홍교</strong><div class="actions"><button class="control" type="button" data-move="up">위로</button><button class="control" type="button" data-move="down">아래로</button></div></li>
+        </ol>
+        <p id="order-status" class="meta status-line" role="status"></p>
+        <button type="button" class="control primary" data-dialog="login">저장 시 인증 예시</button>
+      </div>
+      <div class="half panel stack">
+        <h3>저장된 코스</h3>
+        <details id="saved-course"><summary>태백산맥 벌교 산책 다시 열기</summary>
+          <ol id="saved-order"><li>현부자네 집</li><li>벌교 홍교</li></ol>
+          <p class="meta">시연용 저장본입니다. 편집 목록과 별도로 보존됩니다.</p>
+        </details>
+        <div class="state info"><strong>무료 코스 3개 중 3개 사용</strong><p>저장한 코스는 내 여행에서 다시 열 수 있습니다.</p></div>
+        <div class="actions"><button class="control" type="button" data-dialog="product">한도 초과 예시</button><button class="control" type="button" data-dialog="record">기록 제작 권한 예시</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="status" aria-labelledby="status-title">
+    <h2 id="status-title">오류·빈 상태·로딩·완료</h2>
+    <div class="grid">
+      <div class="half panel stack" aria-busy="true"><h3>작품 검색 로딩</h3><p class="meta">작품을 불러오는 중입니다.</p><div aria-hidden="true"><div class="preview-fill"></div><div class="preview-fill"></div></div></div>
+      <div class="half panel stack"><h3>검색 결과 없음</h3><p>일치하는 작품이 없습니다. 제목이나 작가 이름을 확인해 주세요.</p><a href="#search">검색어 수정</a></div>
+      <div class="half state error"><strong>코스를 저장하지 못했습니다</strong><p>편집 내용이 보존되어 있습니다. 연결을 확인하고 다시 시도해 주세요.</p><a href="#course">코스 편집 돌아가기</a></div>
+      <div class="half state good"><strong>코스가 저장되었습니다</strong><p>서버에서 저장을 확인한 뒤 표시하는 예시입니다.</p><a href="#saved-course">저장된 코스 보기</a></div>
+      <div class="half state warn"><strong>결제 검증 중</strong><p>확인이 끝나면 이용 권한을 다시 확인합니다.</p></div>
+      <div class="half state info"><strong>이용 권한을 확인할 수 없습니다</strong><p>기존 결과물은 계속 볼 수 있습니다.</p><button type="button" class="control" data-dialog="record">권한 조회 화면 다시 보기</button></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="state-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+  <form method="dialog" class="stack">
+    <h2 id="dialog-title"></h2><p id="dialog-body"></p>
+    <div class="actions"><button type="submit" class="control" autofocus>닫기</button></div>
+  </form>
+</dialog>
+<script>
+  const searchForm = document.getElementById('search-form');
+  const query = document.getElementById('query');
+  const searchHelp = document.getElementById('search-help');
+  const result = document.getElementById('work-result');
+  function searchFromHome(value) {
+    query.value = value;
+    searchForm.requestSubmit();
+    location.hash = 'search';
+    query.focus();
+  }
+  document.getElementById('home-search').addEventListener('submit', event => {
+    event.preventDefault();
+    searchFromHome(document.getElementById('home-query').value);
+  });
+  document.getElementById('home-featured').addEventListener('click', event => {
+    event.preventDefault();
+    searchFromHome('태백산맥');
+  });
+
+  searchForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const key = query.value.trim().replace(/\s+/g, '');
+    const found = Boolean(key) && ['태백산맥', '조정래'].some(value => value.includes(key));
+    query.setAttribute('aria-invalid', String(!key));
+    searchHelp.textContent = !key ? '작품 제목이나 작가를 입력하세요.' : found ? '작품 검색 결과 1건' : '일치하는 작품이 없습니다.';
+    result.hidden = !found;
+    if (!key) query.focus();
+  });
+
+  const places = [
+    { name:'현부자네 집', relation:'작품 속 장소의 실제 모델', evidence:'보성군 문학관 안내는 이 집을 소설 첫 장면의 모델로 소개합니다.', visit:'벌교읍 홍암로 89-28 일원 · 내부 관람 미확인', address:'보성군 벌교읍 홍암로 89-28' },
+    { name:'벌교 홍교', relation:'작품에 등장하는 실제 장소', evidence:'보성군 문학관 안내는 소설 속 횡갯다리를 벌교 홍교와 연결합니다.', visit:'보성군 벌교읍 벌교리 154-1 · 현장 접근 조건 미확인', address:'보성군 벌교읍 벌교리 154-1' },
+    { name:'벌교 일대', relation:'지역 배경', evidence:'작품의 배경으로 소개되는 지역입니다.', visit:'특정 목적지 미확인', address:null }
+  ];
+  const placeButtons = [...document.querySelectorAll('[data-place]')];
+  placeButtons.forEach(button => button.addEventListener('click', () => {
+    const place = places[Number(button.dataset.place)];
+    const directions = document.getElementById('place-directions');
+    for (const key of ['name','relation','evidence','visit']) {
+      document.getElementById('place-' + key).textContent = place[key];
+    }
+    placeButtons.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.place === button.dataset.place)));
+    directions.hidden = !place.address;
+    if (place.address) directions.href = 'https://map.naver.com/p/search/' + encodeURIComponent(place.address);
+    document.getElementById('place-add').hidden = !place.address;
+    document.getElementById('place-limit').hidden = Boolean(place.address);
+    document.getElementById('map-status').textContent = place.name + ' 선택';
+  }));
+  const map = document.getElementById('map-preview');
+  const fallback = document.getElementById('map-fallback');
+  const toggleMap = document.getElementById('toggle-map');
+  const toggleFallback = document.getElementById('toggle-fallback');
+  function showMap(available) {
+    map.hidden = !available;
+    fallback.hidden = available;
+    toggleMap.setAttribute('aria-pressed', String(available));
+    toggleFallback.setAttribute('aria-pressed', String(!available));
+    document.getElementById('map-status').textContent = available ? '지도 예시를 표시합니다.' : '지도 오류 예시. 장소 목록을 이용할 수 있습니다.';
+  }
+  toggleMap.addEventListener('click', () => showMap(true));
+  toggleFallback.addEventListener('click', () => showMap(false));
+  document.getElementById('retry-map').addEventListener('click', () => { showMap(true); toggleMap.focus(); });
+
+  const editor = document.getElementById('editor');
+  function updateOrderControls() {
+    const items = [...editor.children];
+    items.forEach((row,index) => {
+      const place = row.querySelector('strong').textContent;
+      row.querySelectorAll('[data-move]').forEach(button => {
+        const up = button.dataset.move === 'up';
+        button.disabled = up ? index === 0 : index === items.length - 1;
+        button.setAttribute('aria-label', place + ' ' + button.textContent);
+      });
+      row.value = index + 1;
+    });
+  }
+  updateOrderControls();
+  editor.addEventListener('click', event => {
+    const button = event.target.closest('[data-move]');
+    if (!button || button.disabled) return;
+    const row = button.closest('li');
+    if (button.dataset.move === 'up') row.previousElementSibling.before(row);
+    else row.nextElementSibling.after(row);
+    updateOrderControls();
+    (button.disabled ? row.querySelector('button:not(:disabled)') : button).focus();
+    document.getElementById('order-status').textContent = row.querySelector('strong').textContent + ', ' + row.value + '번째';
+  });
+
+  const dialog = document.getElementById('state-dialog');
+  const dialogCopy = {
+    login:['코스 저장에는 로그인이 필요합니다','인증 취소 후에도 코스 이름과 장소 순서가 유지됩니다.'],
+    product:['무료 코스 저장 한도에 도달했습니다','저장한 코스는 계속 열 수 있습니다. Plus는 코스 저장 한도가 없습니다.'],
+    record:['기록 제작 이용 권한','Plus 또는 이 결과물의 단건 제작권이 필요합니다. 기존 결과물은 계속 볼 수 있습니다.']
+  };
+  let trigger;
+  document.querySelectorAll('[data-dialog]').forEach(button => button.addEventListener('click', () => {
+    trigger = button;
+    const [title, body] = dialogCopy[button.dataset.dialog];
+    document.getElementById('dialog-title').textContent = title;
+    document.getElementById('dialog-body').textContent = body;
+    dialog.showModal();
+  }));
+  dialog.addEventListener('close', () => trigger?.focus());
+</script>
+</body>
+</html>
