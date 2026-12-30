@@ -27,3 +27,32 @@ main{padding-block:2rem 5rem}.theme-c .home-top{padding:clamp(1.5rem,4vw,3rem) 0
   .theme-c .featured,.theme-c #work .split,.theme-c #edit .split,.theme-c .map-layout{grid-template-columns:minmax(0,1fr);gap:1.2rem}.theme-c .featured{gap:0}
   .photo img{min-height:160px}.theme-c .home-copy .search{padding-left:.6rem}.home-copy .search .primary{padding-inline:.7rem}
 }
+
+/* Cover depth and movement in the interactive preview. */
+.theme-c .shelf{perspective:850px}
+@media(prefers-reduced-motion:no-preference){
+  .theme-c .jacket{
+    translate:0 var(--cover-drift,0px) var(--cover-depth,0px);
+    rotate:y var(--cover-turn,0deg);
+    scale:var(--cover-scale,1);
+    transition:scale 220ms ease-out,box-shadow 220ms ease-out;
+  }
+  .theme-c .jacket:nth-child(3n+1){--cover-depth:28px;--cover-turn:-9deg}
+  .theme-c .jacket:nth-child(3n+2){--cover-depth:12px;--cover-turn:7deg}
+  .theme-c .jacket:nth-child(3n){--cover-depth:-14px}
+  .theme-c .jacket:nth-child(even){translate:0 calc(-.65 * var(--cover-drift,0px)) var(--cover-depth,0px)}
+  @media(hover:hover) and (pointer:fine){
+    .theme-c .jacket:hover{--cover-scale:1.12;z-index:1;box-shadow:0 15px 26px var(--shadow)}
+  }
+  .page-enter{animation:bookhop-enter 300ms cubic-bezier(.2,.75,.3,1) both}
+  .row-moved{animation:bookhop-row 380ms ease-out both}
+  .map-art .pin{transition:scale 180ms ease-out}
+  .map-art .pin:hover,.map-art .pin:focus-visible{scale:1.14;z-index:2}
+}
+@keyframes bookhop-enter{
+  from{opacity:.78;translate:0 10px}to{opacity:1;translate:0 0}
+}
+@keyframes bookhop-row{
+  from{background:var(--bh-selected-bg);translate:0 -5px}
+  to{background:transparent;translate:0 0}
+}
